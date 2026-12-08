@@ -68,13 +68,38 @@ namespace DartsWPF
 
         private void valtoz(object sender, SelectionChangedEventArgs e)
         {
-            kep.Source = new BitmapImage(new Uri(darts[dgrid.SelectedIndex].image_url));
+            if (dgrid.SelectedItem is Darts kivalasztott)
+            {
+                kep.Source = new BitmapImage(new Uri(kivalasztott.image_url));
+                vbgyoz.Text = kivalasztott.world_ch_won.ToString();
+            }
+            else
+            {
+                kep.Source = null;
+            }
         }
         private void hozzaadas_sajatmagam(object sender, RoutedEventArgs e)
         {
-            Darts player = new Darts(-1, "Nagy Levente", "2007-10-06", 999, "https://www.ovisjel.com/Jelek/jel2675.png", "https://www.ovisjel.com/Jelek/jel2675.png");
+            Darts player = new Darts(-1, "Nagy Levente", "2007-10-06", 67, "https://www.ovisjel.com/Jelek/jel2675.png", "https://www.ovisjel.com/Jelek/jel2675.png");
             client.PostAsJsonAsync(url, player);
             load();
-        }   
+        }
+        private async void torles(object sender, RoutedEventArgs e)
+        {
+            Darts player = dgrid.SelectedItem as Darts;
+            var t = await client.DeleteAsync(url + $"/{player.id}");
+            load();
+        }
+
+        private void vb_modositasa(object sender, RoutedEventArgs e)
+        {
+            Darts player = dgrid.SelectedItem as Darts;
+            if (player != null)
+            {
+                player.world_ch_won = int.Parse(vbgyoz.Text);
+                var t = client.PutAsJsonAsync(url + $"/{player.id}", player);
+                load();
+            }
+        }
     }
 }

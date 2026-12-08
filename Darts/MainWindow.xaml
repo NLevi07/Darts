@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Darts"
         mc:Ignorable="d"
-        Title="Darts játékosok" Height="450" Width="1200">
+        Title="Darts játékosok" Height="650" Width="1200">
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="220" />
@@ -19,6 +19,8 @@
             <Button x:Name="btnMent" Content="Mentés" Margin="5"/>
             <Button x:Name="btnBetolt" Content="Betöltés" Click="betoltes" Margin="5"/>
             <Button Content="Saját magam hozzáadása" Margin="5" Click="hozzaadas_sajatmagam"/>
+            <Button x:Name="btnTorles" Content="Törlés" Margin="5" Click="torles"/>
+            <Button Content="VB módosítása" Margin="5" Click="vb_modositasa"/>
         </StackPanel>
         <DataGrid x:Name="dgrid" Grid.Column="1" Margin="10" SelectionChanged="valtoz"/>
     </Grid>
