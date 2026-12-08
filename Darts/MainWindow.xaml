@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:DartsWPF"
+        xmlns:local="clr-namespace:Darts"
         mc:Ignorable="d"
         Title="Darts játékosok" Height="450" Width="1200">
     <Grid>
@@ -12,8 +12,13 @@
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
         <StackPanel Grid.Column="0">
-            <Image x:Name="kep" Height="200" Width="200" Margin="10"/>
-            <Button x:Name="btnBetolt" Content="Betöltés" Click="betoltes"/>
+            <Image x:Name="kep" Height="200" Width="150" Margin="20"/>
+            <Label x:Name="nev" Margin="5"/>
+            <Label Content="Vilagbajnoki győzelmek: " Margin="5"/>
+            <TextBox x:Name="vbgyoz" Margin="5"/>
+            <Button x:Name="btnMent" Content="Mentés" Margin="5"/>
+            <Button x:Name="btnBetolt" Content="Betöltés" Click="betoltes" Margin="5"/>
+            <Button Content="Saját magam hozzáadása" Margin="5" Click="hozzaadas_sajatmagam"/>
         </StackPanel>
         <DataGrid x:Name="dgrid" Grid.Column="1" Margin="10" SelectionChanged="valtoz"/>
     </Grid>

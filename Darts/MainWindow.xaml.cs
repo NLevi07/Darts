@@ -41,14 +41,24 @@ namespace DartsWPF
         {
             InitializeComponent();
         }
+        private async void load()
+        {
+            try
+            {
+                darts = await client.GetFromJsonAsync<List<Darts>>(url);
+                dgrid.ItemsSource = darts;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+        }
 
         private void betoltes(object sender, RoutedEventArgs e)
         {
             try
             {
-                var jatekosok = client.GetFromJsonAsync<List<Darts>>(url).Result;
-                darts = jatekosok;
-                dgrid.ItemsSource = darts;
+                load();
             }
             catch (Exception ex)
             {
@@ -60,5 +70,11 @@ namespace DartsWPF
         {
             kep.Source = new BitmapImage(new Uri(darts[dgrid.SelectedIndex].image_url));
         }
+        private void hozzaadas_sajatmagam(object sender, RoutedEventArgs e)
+        {
+            Darts player = new Darts(-1, "Nagy Levente", "2007-10-06", 999, "https://www.ovisjel.com/Jelek/jel2675.png", "https://www.ovisjel.com/Jelek/jel2675.png");
+            client.PostAsJsonAsync(url, player);
+            load();
+        }   
     }
 }
