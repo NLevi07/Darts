@@ -1,12 +1,20 @@
-﻿<Window x:Class="Darts.MainWindow"
+﻿<Window x:Class="DartsWPF.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:Darts"
+        xmlns:local="clr-namespace:DartsWPF"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="Darts játékosok" Height="450" Width="1200">
     <Grid>
-
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <StackPanel Grid.Column="0">
+            <Image x:Name="kep" Height="200" Width="200" Margin="10"/>
+            <Button x:Name="btnBetolt" Content="Betöltés" Click="betoltes"/>
+        </StackPanel>
+        <DataGrid x:Name="dgrid" Grid.Column="1" Margin="10" SelectionChanged="valtoz"/>
     </Grid>
 </Window>
